@@ -1,11 +1,33 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import Dashboard from "@/components/Dashboard";
+import CodeEditor from "@/components/CodeEditor";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <HeroSection />
+      
+      <div className="container py-12">
+        <Tabs defaultValue="dashboard" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+            <TabsTrigger value="editor">Code Editor</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="dashboard">
+            <Dashboard />
+          </TabsContent>
+          
+          <TabsContent value="editor">
+            <div className="py-8">
+              <h2 className="text-2xl font-bold mb-6">Interactive Code Editor</h2>
+              <CodeEditor />
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
